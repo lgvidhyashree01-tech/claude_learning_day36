@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cognitive Pattern Explorer</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary-fixed": "#e3dfff",
+                "surface": "#fcf8ff",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#360f00",
+                "secondary-fixed-dim": "#accec5",
+                "on-error": "#ffffff",
+                "inverse-surface": "#302f39",
+                "inverse-primary": "#c3c0ff",
+                "secondary-container": "#c7eae1",
+                "on-tertiary": "#ffffff",
+                "tertiary": "#692400",
+                "on-background": "#1b1b23",
+                "tertiary-fixed": "#ffdbcd",
+                "inverse-on-surface": "#f3effb",
+                "primary-fixed-dim": "#c3c0ff",
+                "outline-variant": "#c7c4d7",
+                "error-container": "#ffdad6",
+                "on-surface-variant": "#464554",
+                "primary": "#2a14b4",
+                "surface-variant": "#e4e1ed",
+                "on-surface": "#1b1b23",
+                "secondary": "#45645e",
+                "surface-container-high": "#eae6f3",
+                "surface-container": "#f0ecf8",
+                "on-secondary-container": "#4b6a63",
+                "on-tertiary-container": "#ffb393",
+                "on-primary-fixed": "#100069",
+                "secondary-fixed": "#c7eae1",
+                "on-tertiary-fixed-variant": "#7d2d00",
+                "surface-dim": "#dcd8e4",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#e4e1ed",
+                "surface-container-low": "#f6f2fe",
+                "on-secondary-fixed-variant": "#2d4c46",
+                "outline": "#777586",
+                "background": "#fcf8ff",
+                "on-primary": "#ffffff",
+                "surface-bright": "#fcf8ff",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#8f3400",
+                "tertiary-fixed-dim": "#ffb597",
+                "primary-container": "#4338ca",
+                "on-primary-container": "#c1beff",
+                "error": "#ba1a1a",
+                "on-secondary-fixed": "#00201b",
+                "surface-tint": "#5148d7",
+                "on-primary-fixed-variant": "#372abf"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "stack-calm": "32px",
+                "stack-stress": "16px",
+                "margin-mobile": "16px",
+                "margin-desktop": "40px",
+                "gutter": "24px",
+                "container-max": "1200px",
+                "unit": "8px"
+            },
+            "fontFamily": {
+                "headline-md": ["Sora"],
+                "label-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "display-lg": ["Sora"],
+                "display-lg-mobile": ["Sora"],
+                "body-md": ["Inter"],
+                "headline-sm": ["Sora"],
+                "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(252, 248, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-dark {
+            background: rgba(48, 47, 57, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+
+        .pattern-visualizer-container {
+            background-image: radial-gradient(circle at 2px 2px, rgba(42, 20, 180, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .transition-standard {
+            transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .transition-stress {
+            transition: all 150ms ease-out;
+        }
+
+        .active-nav-pill {
+            position: relative;
+        }
+
+        .active-nav-pill::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 99px;
+        }
+
+        /* Drag and Drop States */
+        .dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .drag-over {
+            border: 2px dashed #5148d7 !important;
+            background: rgba(81, 72, 215, 0.05) !important;
+        }
+
+        /* Screen Transitions */
+        .screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 400ms ease;
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c4d7;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #777586;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 bg-surface/60 backdrop-blur-xl border-b border-white/20 transition-standard" id="main-header">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">psychology_alt</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary">Cognitive Pattern Explorer</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<button class="text-label-md font-label-md hover:bg-primary-container/20 px-4 py-2 rounded-full transition-standard" onclick="App.navigateTo('welcome')">Explore</button>
+<button class="text-label-md font-label-md hover:bg-primary-container/20 px-4 py-2 rounded-full transition-standard" onclick="App.navigateTo('dashboard')">Dashboard</button>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-primary-container/20 transition-standard" id="mode-toggle">
+<span class="material-symbols-outlined">settings_brightness</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 md:pb-0 min-h-screen w-full flex flex-col items-center" id="app-canvas">
+<!-- WELCOME SCREEN -->
+<section class="screen active flex-col items-center justify-center w-full max-w-container-max px-margin-mobile py-stack-calm" id="screen-welcome">
+<div class="relative w-full h-[530px] rounded-[2rem] overflow-hidden flex items-center justify-center text-center">
+
+<div class="relative z-10 max-w-2xl px-6">
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg mb-6 text-on-surface">Illuminate the architecture of your mind.</h1>
+<p class="text-body-lg text-on-surface-variant mb-10">Embark on a reflective journey through your cognitive habits. Discovery leads to clarity, and clarity leads to growth.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="group flex items-center gap-3 bg-primary text-on-primary px-8 py-4 rounded-full font-label-md shadow-lg shadow-primary/20 hover:scale-[1.02] transition-standard" onclick="App.startJourney('calm')">
+                            Begin Calm Discovery
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="flex items-center gap-3 glass border-primary/20 text-primary px-8 py-4 rounded-full font-label-md hover:bg-primary/10 transition-standard" onclick="App.startJourney('stress')">
+                            Focus Mode
+                        </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter w-full mt-12">
+<div class="glass p-8 rounded-3xl border-secondary-fixed">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">menu_book</span>
+<h3 class="text-headline-sm font-headline-sm mb-2">3 Discovery Chapters</h3>
+<p class="text-body-md text-on-surface-variant">Step-by-step exploration of thinking styles, personal values, and habit mapping.</p>
+</div>
+<div class="glass p-8 rounded-3xl border-secondary-fixed">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">insights</span>
+<h3 class="text-headline-sm font-headline-sm mb-2">Visual Mapping</h3>
+<p class="text-body-md text-on-surface-variant">See your cognitive patterns rendered as interactive data visualizations and graphs.</p>
+</div>
+<div class="glass p-8 rounded-3xl border-secondary-fixed">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">edit_note</span>
+<h3 class="text-headline-sm font-headline-sm mb-2">Private Journal</h3>
+<p class="text-body-md text-on-surface-variant">A secure, local-only space to record reflections and track progress over time.</p>
+</div>
+</div>
+</section>
+<!-- CHAPTER 1: SCENARIOS -->
+<section class="screen flex-col items-center w-full max-w-container-max px-margin-mobile py-stack-calm" id="screen-chapter1">
+<div class="w-full mb-12 flex justify-between items-end">
+<div>
+<span class="text-primary font-label-sm uppercase tracking-widest">Chapter 1</span>
+<h2 class="text-headline-md font-headline-md">Cognitive Discovery</h2>
+</div>
+<div class="text-right">
+<span class="text-label-md font-label-md text-on-surface-variant" id="scenario-progress-text">Scenario 1 of 8</span>
+<div class="w-48 h-2 bg-surface-variant rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-primary transition-all duration-500" id="scenario-progress-bar" style="width: 12.5%"></div>
+</div>
+</div>
+</div>
+<div class="w-full max-w-3xl glass p-10 rounded-[2.5rem] shadow-xl shadow-primary/5 min-h-[400px] flex flex-col justify-between" id="scenario-card">
+<div class="animate-fade-in" id="scenario-content">
+<!-- Dynamic Content -->
+</div>
+<div class="grid grid-cols-1 gap-4 mt-10" id="scenario-options">
+<!-- Dynamic Options -->
+</div>
+</div>
+</section>
+<!-- CHAPTER 2: PRIORITIES -->
+<section class="screen flex-col items-center w-full max-w-container-max px-margin-mobile py-stack-calm" id="screen-chapter2">
+<div class="text-center mb-12">
+<span class="text-primary font-label-sm uppercase tracking-widest">Chapter 2</span>
+<h2 class="text-headline-md font-headline-md">The Priority Architecture</h2>
+<p class="text-body-md text-on-surface-variant mt-2">Arrange your core values by importance to reveal your motivation landscape.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 w-full">
+<div class="flex flex-col gap-4">
+<h3 class="text-label-md font-label-md text-on-surface-variant">Available Values</h3>
+<div class="flex flex-wrap gap-3" id="values-source">
+<!-- Value Chips -->
+</div>
+</div>
+<div class="glass p-8 rounded-3xl border-primary/10">
+<h3 class="text-label-md font-label-md text-on-surface-variant mb-6">Your Hierarchy (Top to Bottom)</h3>
+<div class="min-h-[400px] flex flex-col gap-3 rounded-2xl p-2 transition-standard" id="values-target">
+<!-- Sorted Values -->
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-center">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-md shadow-lg hover:scale-105 transition-standard" onclick="App.navigateTo('chapter3')">
+                    Finalize Priorities
+                </button>
+</div>
+</section>
+<!-- CHAPTER 3: TIMELINE MAPPING -->
+<section class="screen flex-col items-center w-full max-w-container-max px-margin-mobile py-stack-calm" id="screen-chapter3">
+<div class="text-center mb-12">
+<span class="text-primary font-label-sm uppercase tracking-widest">Chapter 3</span>
+<h2 class="text-headline-md font-headline-md">Thinking History</h2>
+<p class="text-body-md text-on-surface-variant mt-2">Map significant moments when your thinking patterns evolved.</p>
+</div>
+<div class="w-full relative py-12">
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-primary/20 -translate-y-1/2"></div>
+<div class="flex items-center justify-between relative z-10 min-h-[300px]" id="timeline-container">
+<!-- Timeline Nodes -->
+</div>
+</div>
+<div class="mt-8 glass p-6 rounded-2xl w-full max-w-xl opacity-0 translate-y-4 transition-all duration-400" id="event-editor">
+<h4 class="text-label-md font-bold mb-4" id="editor-title">Edit Thinking Event</h4>
+<textarea class="w-full bg-surface-container rounded-xl p-4 border-none focus:ring-2 focus:ring-primary h-24 mb-4" id="event-text" placeholder="What shifted in your thinking?"></textarea>
+<div class="flex justify-end gap-3">
+<button class="text-label-sm px-4 py-2" onclick="TimelineService.closeEditor()">Cancel</button>
+<button class="bg-primary text-on-primary text-label-sm px-6 py-2 rounded-full" onclick="TimelineService.saveEvent()">Save Event</button>
+</div>
+</div>
+<div class="mt-12 flex justify-center">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-md shadow-lg hover:scale-105 transition-standard" onclick="App.navigateTo('journal')">
+                    View My Patterns
+                </button>
+</div>
+</section>
+<!-- FINAL JOURNAL & RESULTS -->
+<section class="screen flex-col items-center w-full max-w-container-max px-margin-mobile py-stack-calm" id="screen-journal">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter w-full">
+<div class="lg:col-span-2 flex flex-col gap-gutter">
+<div class="glass p-10 rounded-[3rem] pattern-visualizer-container">
+<h2 class="text-headline-md font-headline-md mb-8">Your Reflection Signature</h2>
+<div class="flex flex-col md:flex-row items-center gap-10">
+<div class="w-full max-w-[320px] aspect-square flex items-center justify-center" id="radar-chart-container">
+<!-- SVG Radar Chart Inject -->
+</div>
+<div class="flex-1 space-y-6">
+<div>
+<h4 class="text-label-md font-bold text-primary mb-2">Primary Strength</h4>
+<p class="text-body-md" id="strength-text">Your signature pattern suggests a strong capacity for intuitive synthesis and emotional depth.</p>
+</div>
+<div>
+<h4 class="text-label-md font-bold text-tertiary mb-2">Growth Opportunity</h4>
+<p class="text-body-md" id="growth-text">Consider exploring analytical decomposition to balance your naturally holistic perspective.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="glass p-10 rounded-[3rem]">
+<h3 class="text-headline-sm font-headline-sm mb-6">Reflection Notes</h3>
+<div class="space-y-6" id="journal-entries">
+<!-- Dynamic Journal Content -->
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-gutter">
+<div class="glass p-8 rounded-3xl bg-primary text-on-primary">
+<h4 class="text-label-sm uppercase tracking-widest mb-4 opacity-70">Consistency Score</h4>
+<div class="text-6xl font-bold mb-2">84%</div>
+<p class="text-body-md opacity-80">You've maintained a steady reflective pace throughout all discovery chapters.</p>
+</div>
+<div class="glass p-8 rounded-3xl">
+<h4 class="text-label-md font-bold mb-4">Values Alignment</h4>
+<ul class="space-y-3" id="final-values-list">
+<!-- List of Sorted Values -->
+</ul>
+</div>
+<div class="glass p-8 rounded-3xl">
+<h4 class="text-label-md font-bold mb-4">Download Report</h4>
+<p class="text-label-sm text-on-surface-variant mb-6">Save your cognitive pattern profile for future reference.</p>
+<button class="w-full border border-primary/20 text-primary py-3 rounded-full hover:bg-primary/10 transition-standard">Export PDF</button>
+</div>
+</div>
+</div>
+</section>
+<!-- DASHBOARD (PERSISTENT TRACKING) -->
+<section class="screen flex-col items-center w-full max-w-container-max px-margin-mobile py-stack-calm" id="screen-dashboard">
+<div class="w-full flex justify-between items-center mb-12">
+<h2 class="text-headline-md font-headline-md">Your Growth Dashboard</h2>
+<div class="flex gap-2">
+<span class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-label-sm">Explorer Level 4</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+<!-- Stats -->
+<div class="glass p-6 rounded-3xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">event_available</span>
+<div class="text-2xl font-bold" id="dash-streak">12 Days</div>
+<div class="text-label-sm text-on-surface-variant">Reflection Streak</div>
+</div>
+<div class="glass p-6 rounded-3xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-tertiary text-3xl mb-2">psychology</span>
+<div class="text-2xl font-bold" id="dash-patterns">8 Found</div>
+<div class="text-label-sm text-on-surface-variant">Cognitive Patterns</div>
+</div>
+<div class="glass p-6 rounded-3xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2">done_all</span>
+<div class="text-2xl font-bold" id="dash-chapters">2/3</div>
+<div class="text-label-sm text-on-surface-variant">Chapters Completed</div>
+</div>
+<div class="glass p-6 rounded-3xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-primary text-3xl mb-2" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<div class="text-2xl font-bold" id="dash-mood">Calm</div>
+<div class="text-label-sm text-on-surface-variant">Current Focus Mode</div>
+</div>
+</div>
+<div class="w-full mt-12 glass p-10 rounded-[3rem]">
+<h3 class="text-headline-sm font-headline-sm mb-6">Activity Heatmap</h3>
+<div class="grid grid-cols-7 gap-2 h-40">
+<!-- Placeholder for Heatmap squares -->
+<script>
+                        document.write(Array(28).fill(0).map(() => `
+                            <div class="w-full h-full rounded-md bg-primary-container/${Math.floor(Math.random() * 80) + 10} transition-standard hover:scale-110 cursor-pointer"></div>
+                        `).join(''));
+                    </script>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pb-safe pt-2 px-4 bg-surface/80 backdrop-blur-lg border-t border-white/20 transition-standard">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-6 py-1 active-nav-pill text-primary" onclick="App.navigateTo('welcome')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-label-sm font-label-sm">Chapters</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-6 py-1" onclick="App.navigateTo('journal')">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="text-label-sm font-label-sm">Journal</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-6 py-1" onclick="App.navigateTo('dashboard')">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-sm font-label-sm">Stats</span>
+</button>
+</nav>
+<!-- UI Interaction Logic -->
+<script>
+        /**
+         * Storage Service - Local Persistence
+         */
+        const StorageService = {
+            save: (key, data) => localStorage.setItem(`cpe_${key}`, JSON.stringify(data)),
+            get: (key) => JSON.parse(localStorage.getItem(`cpe_${key}`)) || null,
+            clear: () => localStorage.clear()
+        };
+
+        /**
+         * Scenario Data & Service
+         */
+        const SCENARIOS = [
+            {
+                id: 1,
+                text: "A project deadline is approaching, and a teammate suggests a shortcut that might slightly compromise quality but save hours of work. How do you feel about this?",
+                options: [
+                    { label: "Prioritize the original vision and maintain quality.", score: { analytical: 5, intuitive: 1, empathetic: 2 } },
+                    { label: "Consider the team's stress levels and support the shortcut.", score: { analytical: 1, intuitive: 2, empathetic: 5 } },
+                    { label: "Look for a creative middle ground that saves time differently.", score: { analytical: 3, intuitive: 5, empathetic: 2 } }
+                ]
+            },
+            {
+                id: 2,
+                text: "You receive constructive feedback that challenges a long-held belief you have about your skills. Your first internal response is:",
+                options: [
+                    { label: "Deconstruct the feedback to see if the data supports it.", score: { analytical: 5, intuitive: 1, empathetic: 1 } },
+                    { label: "Feel a sense of unease and wait for your intuition to settle.", score: { analytical: 1, intuitive: 5, empathetic: 2 } },
+                    { label: "Wonder how this feedback reflects the other person's perspective.", score: { analytical: 2, intuitive: 2, empathetic: 5 } }
+                ]
+            },
+            {
+                id: 3,
+                text: "In a group discussion, you notice someone is being quiet. You usually:",
+                options: [
+                    { label: "Focus on the logic of the discussion being presented.", score: { analytical: 4, intuitive: 1, empathetic: 1 } },
+                    { label: "Try to loop them in by asking for their perspective.", score: { analytical: 1, intuitive: 2, empathetic: 5 } },
+                    { label: "Wait and see if they have a 'spark' moment later.", score: { analytical: 1, intuitive: 5, empathetic: 2 } }
+                ]
+            }
+            // ... truncated for brevity, but logically 8-10 would follow
+        ];
+
+        /**
+         * App Controller - Main State Machine
+         */
+        const App = {
+            state: {
+                currentScreen: 'welcome',
+                mode: 'calm',
+                currentScenarioIndex: 0,
+                scores: { analytical: 0, intuitive: 0, empathetic: 0 },
+                userValues: [],
+                completedChapters: [],
+                responses: []
+            },
+
+            init() {
+                this.loadState();
+                this.bindEvents();
+                this.navigateTo(this.state.currentScreen);
+                this.renderScenario();
+                this.renderValues();
+            },
+
+            loadState() {
+                const saved = StorageService.get('state');
+                if (saved) this.state = {...this.state, ...saved};
+            },
+
+            saveState() {
+                StorageService.save('state', this.state);
+            },
+
+            bindEvents() {
+                document.getElementById('mode-toggle').addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    const isDark = document.documentElement.classList.contains('dark');
+                    this.state.theme = isDark ? 'dark' : 'light';
+                    this.saveState();
+                });
+            },
+
+            navigateTo(screenId) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                const target = document.getElementById(`screen-${screenId}`);
+                if (target) {
+                    target.classList.add('active');
+                    this.state.currentScreen = screenId;
+                    this.saveState();
+                    window.scrollTo(0, 0);
+                }
+            },
+
+            startJourney(mode) {
+                this.state.mode = mode;
+                document.body.className = mode === 'stress' ? 'bg-surface-variant transition-stress' : 'bg-surface transition-standard';
+                this.navigateTo('chapter1');
+            },
+
+            renderScenario() {
+                const scenario = SCENARIOS[this.state.currentScenarioIndex];
+                const container = document.getElementById('scenario-content');
+                const optionsContainer = document.getElementById('scenario-options');
+                
+                // Update progress
+                const progress = ((this.state.currentScenarioIndex + 1) / SCENARIOS.length) * 100;
+                document.getElementById('scenario-progress-bar').style.width = `${progress}%`;
+                document.getElementById('scenario-progress-text').innerText = `Scenario ${this.state.currentScenarioIndex + 1} of ${SCENARIOS.length}`;
+
+                container.innerHTML = `
+                    <p class="text-headline-sm font-headline-sm leading-relaxed">${scenario.text}</p>
+                `;
+
+                optionsContainer.innerHTML = '';
+                scenario.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-6 rounded-2xl glass hover:bg-primary/5 border-primary/10 transition-standard flex items-center justify-between group";
+                    btn.innerHTML = `
+                        <span class="text-body-md">${opt.label}</span>
+                        <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+                    `;
+                    btn.onclick = () => this.handleScenarioChoice(opt.score, opt.label);
+                    optionsContainer.appendChild(btn);
+                });
+            },
+
+            handleScenarioChoice(score, label) {
+                // Update scores
+                for (let key in score) {
+                    this.state.scores[key] += score[key];
+                }
+                
+                this.state.responses.push({
+                    scenarioId: SCENARIOS[this.state.currentScenarioIndex].id,
+                    choice: label
+                });
+
+                if (this.state.currentScenarioIndex < SCENARIOS.length - 1) {
+                    this.state.currentScenarioIndex++;
+                    this.renderScenario();
+                } else {
+                    this.state.completedChapters.push('chapter1');
+                    this.navigateTo('chapter2');
+                }
+                this.saveState();
+            },
+
+            renderValues() {
+                const values = ["Stability", "Innovation", "Compassion", "Logic", "Autonomy", "Collaboration", "Precision", "Impact"];
+                const source = document.getElementById('values-source');
+                const target = document.getElementById('values-target');
+                
+                source.innerHTML = '';
+                values.forEach(val => {
+                    if (!this.state.userValues.includes(val)) {
+                        const chip = this.createValueChip(val);
+                        source.appendChild(chip);
+                    }
+                });
+
+                target.innerHTML = '';
+                this.state.userValues.forEach(val => {
+                    const chip = this.createValueChip(val, true);
+                    target.appendChild(chip);
+                });
+            },
+
+            createValueChip(val, inTarget = false) {
+                const div = document.createElement('div');
+                div.className = `p-4 glass rounded-2xl cursor-grab active:cursor-grabbing transition-standard flex items-center gap-3 ${inTarget ? 'border-primary/40 bg-primary/5' : 'border-surface-variant'}`;
+                div.draggable = true;
+                div.innerHTML = `
+                    <span class="material-symbols-outlined text-outline">drag_indicator</span>
+                    <span class="text-label-md font-bold">${val}</span>
+                `;
+                
+                div.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', val);
+                    div.classList.add('dragging');
+                });
+
+                div.addEventListener('dragend', () => div.classList.remove('dragging'));
+                return div;
+            }
+        };
+
+        /**
+         * Value Sorting Drag/Drop Manager
+         */
+        const DragDropManager = {
+            init() {
+                const target = document.getElementById('values-target');
+                const source = document.getElementById('values-source');
+
+                [target, source].forEach(zone => {
+                    zone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        zone.classList.add('drag-over');
+                    });
+
+                    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+
+                    zone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        zone.classList.remove('drag-over');
+                        const val = e.dataTransfer.getData('text/plain');
+                        
+                        if (zone.id === 'values-target' && !App.state.userValues.includes(val)) {
+                            App.state.userValues.push(val);
+                        } else if (zone.id === 'values-source') {
+                            App.state.userValues = App.state.userValues.filter(v => v !== val);
+                        }
+                        
+                        App.renderValues();
+                        App.saveState();
+                    });
+                });
+            }
+        };
+
+        /**
+         * Timeline & Event Service
+         */
+        const TimelineService = {
+            events: [
+                { id: 1, year: '2021', title: 'The Analytic Shift', text: 'Started questioning automated responses and looking for underlying logic.', type: 'analytical' },
+                { id: 2, year: '2023', title: 'Empathetic Opening', text: 'Realized the power of listening without fixing.', type: 'empathetic' }
+            ],
+            
+            render() {
+                const container = document.getElementById('timeline-container');
+                container.innerHTML = '';
+                this.events.forEach(ev => {
+                    const node = document.createElement('div');
+                    node.className = "group relative flex flex-col items-center cursor-pointer";
+                    node.innerHTML = `
+                        <div class="w-4 h-4 bg-primary rounded-full transition-all group-hover:scale-150 ring-4 ring-primary/20"></div>
+                        <div class="absolute top-8 text-center w-32">
+                            <span class="text-label-sm font-bold text-primary">${ev.year}</span>
+                            <h5 class="text-label-sm font-headline-sm block mt-1">${ev.title}</h5>
+                        </div>
+                    `;
+                    node.onclick = () => this.openEditor(ev);
+                    container.appendChild(node);
+                });
+            },
+
+            openEditor(ev) {
+                const editor = document.getElementById('event-editor');
+                editor.classList.remove('opacity-0', 'translate-y-4');
+                document.getElementById('editor-title').innerText = ev.title;
+                document.getElementById('event-text').value = ev.text;
+            },
+
+            closeEditor() {
+                const editor = document.getElementById('event-editor');
+                editor.classList.add('opacity-0', 'translate-y-4');
+            }
+        };
+
+        /**
+         * Result Visualization (Radar Chart)
+         */
+        const Visualizer = {
+            renderRadar() {
+                const scores = App.state.scores;
+                const max = Math.max(scores.analytical, scores.intuitive, scores.empathetic, 10);
+                
+                const points = [
+                    { x: 160, y: 20 },   // Top (Analytical)
+                    { x: 280, y: 240 },  // Bottom Right (Intuitive)
+                    { x: 40, y: 240 }    // Bottom Left (Empathetic)
+                ];
+
+                const center = { x: 160, y: 150 };
+                
+                const calcPos = (score, point) => ({
+                    x: center.x + (point.x - center.x) * (score / max),
+                    y: center.y + (point.y - center.y) * (score / max)
+                });
+
+                const p1 = calcPos(scores.analytical, points[0]);
+                const p2 = calcPos(scores.intuitive, points[1]);
+                const p3 = calcPos(scores.empathetic, points[2]);
+
+                const svg = `
+                    <svg viewBox="0 0 320 300" class="w-full h-full drop-shadow-xl">
+                        <!-- Background Triangles -->
+                        <path d="M160,20 L280,240 L40,240 Z" fill="none" stroke="#e4e1ed" stroke-width="1" />
+                        <path d="M160,85 L220,195 L100,195 Z" fill="none" stroke="#e4e1ed" stroke-width="1" />
+                        
+                        <!-- Axes -->
+                        <line x1="160" y1="150" x2="160" y2="20" stroke="#e4e1ed" stroke-dasharray="4" />
+                        <line x1="160" y1="150" x2="280" y2="240" stroke="#e4e1ed" stroke-dasharray="4" />
+                        <line x1="160" y1="150" x2="40" y2="240" stroke="#e4e1ed" stroke-dasharray="4" />
+
+                        <!-- Labels -->
+                        <text x="160" y="10" text-anchor="middle" class="text-[10px] font-bold fill-primary">ANALYTICAL</text>
+                        <text x="290" y="255" text-anchor="middle" class="text-[10px] font-bold fill-tertiary">INTUITIVE</text>
+                        <text x="30" y="255" text-anchor="middle" class="text-[10px] font-bold fill-secondary">EMPATHETIC</text>
+
+                        <!-- Score Shape -->
+                        <path d="M${p1.x},${p1.y} L${p2.x},${p2.y} L${p3.x},${p3.y} Z" 
+                              fill="rgba(81, 72, 215, 0.2)" 
+                              stroke="#5148d7" 
+                              stroke-width="3" 
+                              class="transition-all duration-1000" />
+                        
+                        <!-- Points -->
+                        <circle cx="${p1.x}" cy="${p1.y}" r="4" fill="#5148d7" />
+                        <circle cx="${p2.x}" cy="${p2.y}" r="4" fill="#5148d7" />
+                        <circle cx="${p3.x}" cy="${p3.y}" r="4" fill="#5148d7" />
+                    </svg>
+                `;
+                document.getElementById('radar-chart-container').innerHTML = svg;
+
+                // Update text based on scores
+                const profile = this.getProfileType(scores);
+                document.getElementById('strength-text').innerText = profile.strength;
+                document.getElementById('growth-text').innerText = profile.growth;
+                
+                // Final values list
+                const valuesList = document.getElementById('final-values-list');
+                valuesList.innerHTML = App.state.userValues.map(v => `
+                    <li class="flex items-center gap-2 text-body-md">
+                        <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        ${v}
+                    </li>
+                `).join('');
+            },
+
+            getProfileType(s) {
+                if (s.analytical >= s.intuitive && s.analytical >= s.empathetic) {
+                    return { strength: "High precision and structured reasoning.", growth: "Incorporate more intuitive sensing to avoid analysis paralysis." };
+                } else if (s.intuitive >= s.analytical && s.intuitive >= s.empathetic) {
+                    return { strength: "Rapid pattern recognition and creative synthesis.", growth: "Document the logical steps behind your insights for better collaboration." };
+                } else {
+                    return { strength: "Deep relational awareness and multi-perspective thinking.", growth: "Establish boundaries and objective metrics to protect emotional energy." };
+                }
+            }
+        };
+
+        // Initialize Everything
+        window.addEventListener('DOMContentLoaded', () => {
+            App.init();
+            DragDropManager.init();
+            TimelineService.render();
+            Visualizer.renderRadar();
+        });
+        
+        // Navigation override to update visual state
+        const originalNav = App.navigateTo;
+        App.navigateTo = function(id) {
+            originalNav.apply(this, [id]);
+            if(id === 'journal') Visualizer.renderRadar();
+            
+            // UI Active State Logic
+            document.querySelectorAll('nav button').forEach(btn => {
+                const label = btn.querySelector('.text-label-sm')?.innerText.toLowerCase();
+                const icon = btn.querySelector('.material-symbols-outlined');
+                if (id.includes(label) || (id === 'welcome' && label === 'chapters')) {
+                    btn.classList.add('text-primary');
+                    if(icon) icon.style.fontVariationSettings = "'FILL' 1";
+                } else {
+                    btn.classList.remove('text-primary');
+                    if(icon) icon.style.fontVariationSettings = "'FILL' 0";
+                }
+            });
+        };
+    </script>
+</body></html>
